@@ -1,5 +1,0 @@
-While:
-
-Do While:
-
-For:
