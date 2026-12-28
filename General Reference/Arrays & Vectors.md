@@ -1,6 +1,18 @@
-### C-Style Arrays (Fixed Size)
+---
+tags:
+  - cpp/concept
+---
+# 10. Arrays & Vectors
+**Previous:** [[Strings]] | **Next:** [[Structs & Classes]]
+**Key Headers:** [[vector]], [[array]], [[algorithm]]
 
-```
+## Core Idea
+Both arrays and vectors store multiple elements of the same type in contiguous memory. **C-style arrays** have a fixed size determined at compile time, whereas **`std::vector`** is a dynamic array that can grow and shrink automatically at runtime—making it the preferred choice in modern C++.
+
+## Syntax & Example
+
+### C-Style Arrays (Fixed Size)
+```cpp
 int scores[4] = {90, 82, 75, 98}; // Indices: 0, 1, 2, 3
 scores[1] = 88;
 
@@ -20,8 +32,7 @@ for (int r = 0; r < 2; ++r) {
 ```
 
 ### `std::vector` (Dynamic Size — Preferred in C++)
-
-```
+```cpp
 #include <vector>
 
 std::vector<int> v = {10, 20, 30};
@@ -46,11 +57,11 @@ for (std::size_t i = 0; i < v.size(); ++i) {
     std::cout << v.at(i) << " ";
 }
 ```
-[!warning] Out-of-bounds access `arr[4]` on a 4-element array or `v[10]` on a 3-element vector is undefined behavior (crashes or corrupts memory). Use `.at(i)` on vectors while debugging to catch index mistakes immediately.
 
-[[Structs & Classes]]
+## When to Use vs. Alternatives
+* **Use `std::vector` when:** You need a flexible list whose size can change, or for almost any general-purpose collection in modern C++.
+* **Use C-Style Arrays (or `[[array]]`) instead when:** The size is strictly fixed and known ahead of time, or when working with low-level/legacy C code.
 
-Related Libraries:
-[[vector]]
-[[array]]
-[[algorithm]]
+## Common Mistakes
+> [!warning] Out-of-Bounds Access
+> Out-of-bounds access `arr[4]` on a 4-element array or `v[10]` on a 3-element vector is undefined behavior (crashes or corrupts memory). Use `.at(i)` on vectors while debugging to catch index mistakes immediately. (See also: [[Common Beginner Mistakes]])

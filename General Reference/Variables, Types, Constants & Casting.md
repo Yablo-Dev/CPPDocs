@@ -1,34 +1,39 @@
+---
+tags:
+  - cpp/concept
+---
+# 4. Variables, Types, Constants & Casting
+**Previous:** [[Input & Output]] | **Next:** [[Operators]]
+**Key Headers:** [[string]]
 
+## Core Idea
+A **variable** is a named memory location whose value can change, whereas a **named constant** (`const`) holds an unchangeable value initialized at declaration. When mixed types appear in an expression, C++ performs implicit **type coercion**, though explicit **type casting** (`static_cast`) should be used to make conversions intentional and safe.
+
+## Syntax & Example
+```cpp
+#include <iostream>
+
+int main() {
+    const double TAX_RATE = 0.0825; // Named constant (ALL_CAPS convention)
+    int totalPoints = 17;
+    int numTests = 2;
+
+    // Explicit type cast prevents integer division truncation
+    double average = static_cast<double>(totalPoints) / numTests; // 8.5
+    double totalWithTax = average * (1.0 + TAX_RATE);
+
+    char grade = 'A';
+    bool isPassing = true;
+
+    std::cout << "Average: " << average << " (" << grade << ")\n";
+    return 0;
+}
 ```
-#include <string>
 
-int count = 42;                 // Whole number (typically 32-bit)
-double gpa = 3.85;              // Floating-point decimal (64-bit)
-char grade = 'A';               // Single character (single quotes)
-bool isPassed = true;           // true or false
-std::string name = "Ada";       // Text string (double quotes)
+## When to Use vs. Alternatives
+* **Use `int` and `double` when:** Performing standard whole-number counting or floating-point arithmetic (`double` offers greater precision than `float`).
+* **Use `const` when:** Representing fixed values (conversion factors, array capacities) to avoid "magic numbers" in code.
 
-const double PI = 3.14159265;   // Cannot be modified after initialization
-auto rate = 0.075;              // Compiler deduces double
-```
-
-|Type|Typical Use|Example Literal|
-|---|---|---|
-|`int`|Counts, loop indices, whole numbers|`0`, `-7`, `100`|
-|`double`|Decimals, measurements, averages|`3.14`, `-0.5`, `2.0`|
-|`char`|Single character or ASCII symbol|`'a'`, `'7'`, `'\n'`|
-|`bool`|Conditions and flags|`true`, `false`|
-|`std::string`|Words, sentences, text|`"hello"`|
-
-```
-int total = 7;
-int n = 2;
-
-double wrong = total / n;                      // 3.0 (integer division happens first!)
-double right = static_cast<double>(total) / n; // 3.5 (safe, explicit C++ cast)
-
-int truncated = static_cast<int>(3.99);        // 3 (drops decimal, does  NOT round)
-```
-[!warning] Always initialize variables Writing `int x;` without a value leaves garbage memory in `x`. Reading it causes undefined behavior. Prefer `int x = 0;` or `int x{0};`.
-
-[[Operators]]
+## Common Mistakes
+> [!warning] Uninitialized Variables
+> Declaring a local variable without initializing it (e.g., `int count;`) leaves unpredictable garbage data in memory. Always initialize variables upon declaration. (See also: [[Common Beginner Mistakes]])

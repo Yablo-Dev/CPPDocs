@@ -1,52 +1,39 @@
-### Arithmetic & Assignment
+---
+tags:
+  - cpp/concept
+---
+# 5. Operators
+**Previous:** [[Variables, Types, Constants & Casting]] | **Next:** [[Conditionals]]
+**Key Headers:** [[cmath]]
 
+## Core Idea
+C++ groups operators into **arithmetic** (`+`, `-`, `*`, `/`, `%`), **relational** (`==`, `!=`, `<`, `<=`, `>`, `>=`), and **logical** (`!`, `&&`, `||`) categories, evaluated according to strict **operator precedence** rules. C++ has no built-in exponentiation operator (`^` is bitwise XOR); powers require `std::pow()` from `[[cmath]]`.
+
+## Syntax & Example
+```cpp
+#include <iostream>
+#include <cmath>
+
+int main() {
+    int quotient = 17 / 5;   // 3 (integer division truncates remainder)
+    int remainder = 17 % 5;  // 2 (modulus operator; integers only)
+
+    int x = 5;
+    x += 3;                  // Combined assignment: x becomes 8
+    ++x;                     // Prefix increment: x becomes 9
+
+    double area = 3.14159 * std::pow(4.0, 2); // 4.0 squared
+    bool inRange = (x >= 1) && (x <= 10);     // Short-circuit logical AND
+
+    std::cout << quotient << " r" << remainder << " | Area: " << area << '\n';
+    return 0;
+}
 ```
-int a = 10, b = 3;
-int sum  = a + b;  // 13
-int diff = a - b;  // 7
-int prod = a * b;  // 30
-int quot = a / b;  // 3   (integer division truncates remainder)
-int rem  = a % b;  // 1   (modulo / remainder; integers only)
 
-a += 5;            // Same as a = a + 5 (also -=, *=, /=, %=)
-int x = 5;
-++x;               // Pre-increment: x becomes 6
-x++;               // Post-increment: x becomes 7 (also --x, x--)
-```
+## When to Use vs. Alternatives
+* **Use `%` (modulus) when:** Testing divisibility (`n % 2 == 0`), wrapping indices, or extracting digits.
+* **Use parentheses `( )` when:** Combining multiple logical or arithmetic operators so precedence is unmistakable.
 
-### Relational & Logical
-
-```
-// Relational (evaluate to bool)
-a == b   // equal to (NOT single =)
-a != b   // not equal to
-a < b    // less than        | a <= b  less or equal
-a > b    // greater than     | a >= b  greater or equal
-
-// Logical (short-circuit evaluation)
-(a > 0) && (b > 0)   // AND: true if both are true
-(a > 0) || (b > 0)   // OR:  true if at least one is true
-!(a == b)            // NOT: flips true/false
-```
-
-### Precedence Quick Note (High to Low)
-
-1. `()` (parentheses — use them whenever unsure)
-    
-2. `!`, unary `-`, `++`, `--`
-    
-3. `*`, `/`, `%`
-    
-4. `+`, `-`
-    
-5. `<`, `<=`, `>`, `>=`
-    
-6. `==`, `!=`
-    
-7. `&&`
-    
-8. `||`
-    
-9. `=`, `+=`, `-=`, etc.
-
-[[Conditionals]]
+## Common Mistakes
+> [!warning] Assignment `=` vs. Equality `==`
+> Writing `if (x = 5)` assigns `5` to `x` and evaluates as `true` instead of testing whether `x` equals `5`. Also avoid chaining inequalities like `1 < x < 10` (use `(1 < x) && (x < 10)`). (See also: [[Common Beginner Mistakes]])

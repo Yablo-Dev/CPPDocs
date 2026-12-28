@@ -8,30 +8,44 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "tag:library",
+      "query": "tag:#cpp/concept  ",
       "color": {
         "a": 1,
-        "rgb": 1550824
+        "rgb": 5588880
       }
     },
     {
-      "query": "tag:reference",
+      "query": "tag:#cpp/hub  ",
       "color": {
         "a": 1,
-        "rgb": 14392556
+        "rgb": 14725458
+      }
+    },
+    {
+      "query": "tag:#cpp/stdlib  ",
+      "color": {
+        "a": 1,
+        "rgb": 5431518
+      }
+    },
+    {
+      "query": "tag:#cpp/vulnerabilities  ",
+      "color": {
+        "a": 1,
+        "rgb": 14701138
       }
     }
   ],
   "collapse-display": false,
-  "showArrow": true,
+  "showArrow": false,
   "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1.48156097560976,
-  "lineSizeMultiplier": 3.40905365853659,
-  "collapse-forces": true,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
   "centerStrength": 0.518713248970312,
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.9999999999999999,
-  "close": false
+  "scale": 0.9999999999999974,
+  "close": true
 }

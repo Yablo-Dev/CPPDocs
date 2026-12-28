@@ -1,38 +1,45 @@
-```
-int value = 42;
+---
+tags:
+  - cpp/concept
+---
+# 12. Pointers, References & Memory Basics
+**Previous:** [[Structs & Classes]] | **Next:** [[File Input Output]]
+**Key Headers:** [[memory]]
 
-// Reference: alias to an existing variable (cannot be null or rebound)
-int& ref = value;
-ref = 100; // value is now 100
+## Core Idea
+A **pointer** (`Type*`) is a variable that stores the memory address of another object (`&var`) and accesses its value via **dereferencing** (`*ptr`), whereas a **reference** (`Type&`) is a permanent alias to an existing variable. Dynamic memory allocated on the **free store (heap)** with `new` persists until explicitly freed with `delete`—or automatically via smart pointers like `std::unique_ptr`.
 
-// Pointer: stores a memory address (can be nullptr or reassigned)
-int* ptr = &value; // & = address-of operator
-*ptr = 200;        // * = dereference operator; value is now 200
+## Syntax & Example
+```cpp
+#include <iostream>
+#include <memory>
 
-int* empty = nullptr; // Always initialize unused pointers to nullptr
-if (empty != nullptr) {
-    std::cout << *empty << "\n"; // Check before dereferencing
+int main() {
+    int count = 42;
+    int* ptr = &count;      // ptr holds address of count
+    int& ref = count;       // ref is an alias for count
+
+    *ptr = 50;              // Modifies count via pointer dereference
+    ref = 60;               // Modifies count via reference
+
+    // Raw dynamic memory (manual cleanup required)
+    int* dynInt = new int(100);
+    std::cout << *dynInt << '\n';
+    delete dynInt;
+    dynInt = nullptr;       // Prevent dangling pointer
+
+    // Modern smart pointer (automatic cleanup)
+    std::unique_ptr<int> smartInt = std::make_unique<int>(200);
+    std::cout << *smartInt << '\n';
+
+    return 0;
 }
 ```
 
-### Dynamic Memory (Heap Allocation)
+## When to Use vs. Alternatives
+* **Use references (`&`) when:** Passing parameters to functions or aliasing objects that always exist and cannot be null.
+* **Use smart pointers (`[[memory]]`) when:** Dynamic heap allocation is needed, preventing memory leaks automatically.
 
-```
-// Single object
-int* p = new int(25);
-delete p;        // Free memory
-p = nullptr;     // Avoid dangling pointer
-
-// Dynamic array
-int n = 5;
-int* arr = new int[n]{};
-arr[0] = 10;
-delete[] arr;    // MUST use delete[] for new[]
-arr = nullptr;
-```
-[!tip] Prefer `std::vector` over raw `new[]`/`delete[]` Manual `new`/`delete` is easy to leak or double-free. In real C++ code, use `std::vector` (or smart pointers like `std::unique_ptr` once covered) to manage memory automatically.
-
-[[File Input Ouput]]
-
-Related Libraries:
-[[memory]]
+## Common Mistakes
+> [!warning] Dangling Pointers, Null Dereferences & Memory Leaks
+> Dereferencing an uninitialized or `nullptr` pointer crashes the program. Every `new` must be paired with `delete` (and `new[]` with `delete[]`), or memory leaks occur. (See also: [[Common Beginner Mistakes]])

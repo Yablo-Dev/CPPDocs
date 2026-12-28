@@ -1,34 +1,37 @@
-### Prototype (Declaration) vs Definition
+---
+tags:
+  - cpp/concept
+---
+# 8. Functions
+**Previous:** [[Loops]] | **Next:** [[Strings]]
+**Key Headers:** None (Built-in Language Feature)
 
-```
-// Prototypes (placed before main or in a .h file)
-int add(int a, int b);
-void printBanner(const std::string& title = "Welcome"); // Default parameter
+## Core Idea
+Functions support **functional decomposition** (divide and conquer) by breaking large problems into self-contained modules. C++ distinguishes between **value-returning functions** (which compute and return a single result) and **`void` functions** (which perform an action), using **pass-by-value** (copies the argument) or **pass-by-reference** (`&`, modifies the caller's variable).
+
+## Syntax & Example
+```cpp
+#include <iostream>
+
+// Function prototypes (declarations)
+double calcArea(double width, double height);
+void swapValues(int& a, int& b);
 
 int main() {
-    int sum = add(3, 4);
-    printBanner();          // Uses default "Welcome"
-    printBanner("CS1 Lab"); // Overrides default
+    double area = calcArea(4.5, 2.0); // Arguments passed by value
+    int x = 10, y = 20;
+    swapValues(x, y);                 // Arguments passed by reference
+
+    std::cout << "Area: " << area << " | x=" << x << ", y=" << y << '\n';
     return 0;
 }
 
-// Definitions (placed after main or in a .cpp file)
-int add(int a, int b) {
-    return a + b;
+// Value-returning function definition
+double calcArea(double width, double height) {
+    return width * height;
 }
 
-void printBanner(const std::string& title) { // Repeat default ONLY in prototype
-    std::cout << "=== " << title << " ===\n";
-}
-```
-
-### Parameter Passing Modes
-| Syntax                         | Copies? | Can Modify Caller? | Best For                                              |
-| ------------------------------ | ------- | ------------------ | ----------------------------------------------------- |
-| `void f(int x)`                | Yes     | No                 | Small primitives (`int`, `double`, `char`, `bool`)    |
-| `void f(int& x)`               | No      | Yes                | Modifying caller's variable or returning extra values |
-| `void f(const std::string& s)` | No      | No                 | Read-only strings, vectors, structs, and classes      |
-```
+// Void function definition with reference parameters
 void swapValues(int& a, int& b) {
     int temp = a;
     a = b;
@@ -36,12 +39,10 @@ void swapValues(int& a, int& b) {
 }
 ```
 
-### Function Overloading
-Same function name, different parameter list (type or count). Return type alone cannot overload.
+## When to Use vs. Alternatives
+* **Use pass-by-value when:** Passing small primitive types (`int`, `double`, `char`) that the function should not modify.
+* **Use `const Type&` (const reference) when:** Passing large objects like `[[string]]` or `[[vector]]` to avoid expensive copies while preventing accidental modification.
 
-```
-int maxOf(int a, int b)       { return (a > b) ? a : b; }
-double maxOf(double a, double b) { return (a > b) ? a : b; }
-```
-
-[[Strings]]
+## Common Mistakes
+> [!warning] Missing Prototypes & Return Paths
+> Every function must be declared (via a prototype above `main()`) before it is called. Every execution path in a value-returning function must hit a `return` statement. (See also: [[Common Beginner Mistakes]])

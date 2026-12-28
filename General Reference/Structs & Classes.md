@@ -1,79 +1,58 @@
-### `struct` (Public by Default — Simple Data Bundles)
+---
+tags:
+  - cpp/concept
+---
+# 11. Structs & Classes
+**Previous:** [[Arrays & Vectors]] | **Next:** [[Pointers, References & Memory Basics]]
+**Key Headers:** None (User-Defined Data Types)
 
-```
-struct Point {
-    double x = 0.0;
-    double y = 0.0;
-};
+## Core Idea
+Both `struct` and `class` bundle heterogeneous data members and member functions into a single **Abstract Data Type (ADT)**. By default, `struct` members are `public` (ideal for passive data records), whereas `class` members are `private` (enforcing **encapsulation** and **information hiding** through a public interface and constructors).
 
-Point p{3.0, 4.0};
-p.x = 5.0;
-```
-
-### `class` (Private by Default — Encapsulation)
-
-```
+## Syntax & Example
+```cpp
+#include <iostream>
 #include <string>
 
-class Student {
+// Passive data record (public by default)
+struct Point {
+    double x;
+    double y;
+};
+
+// Encapsulated class (private by default)
+class BankAccount {
 private:
-    std::string name_;
-    double gpa_;
+    std::string owner;
+    double balance;
 
 public:
-    // Constructor with member initializer list
-    Student(std::string name, double gpa)
-        : name_(std::move(name)), gpa_(gpa) {}
+    // Constructor
+    BankAccount(std::string name, double initial)
+        : owner(name), balance(initial) {}
 
-    // const member function promises not to modify the object
-    std::string getName() const { return name_; }
-    double getGpa() const { return gpa_; }
+    void deposit(double amount) {
+        if (amount > 0) balance += amount;
+    }
 
-    void setGpa(double gpa) {
-        if (gpa >= 0.0 && gpa <= 4.0) gpa_ = gpa;
+    double getBalance() const { // const observer method
+        return balance;
     }
 };
-```
 
-### Header / Implementation Split & Include Guards
-`Student.h` (declarations only):
-
-```
-#ifndef STUDENT_H
-#define STUDENT_H
-
-#include <string>
-
-class Student {
-private:
-    std::string name_;
-    double gpa_;
-
-public:
-    Student(std::string name, double gpa);
-    std::string getName() const;
-};
-
-#endif // STUDENT_H
-```
-
-`Student.cpp` (definitions using `ClassName::`):
-
-```
-#include "Student.h"
-
-Student::Student(std::string name, double gpa)
-    : name_(std::move(name)), gpa_(gpa) {}
-
-std::string Student::getName() const {
-    return name_;
+int main() {
+    Point origin{0.0, 0.0};
+    BankAccount acct("Grace", 250.0);
+    acct.deposit(50.0);
+    std::cout << acct.getBalance() << '\n'; // 300
+    return 0;
 }
 ```
 
-Compile multiple `.cpp` files together:
+## When to Use vs. Alternatives
+* **Use `struct` when:** Grouping plain data fields together without invariants or private state.
+* **Use `class` when:** Enforcing validation rules on data via private fields, constructors, and public member functions.
 
-```
-g++ -std=c++17 -Wall -o program main.cpp Student.cpp
-```
-
-[[Pointers, References & Memory Basics]]
+## Common Mistakes
+> [!warning] Missing Trailing Semicolon
+> Both `struct { ... };` and `class { ... };` definitions **must** end with a semicolon after the closing brace, or the compiler will produce confusing errors on the following lines. (See also: [[Common Beginner Mistakes]])

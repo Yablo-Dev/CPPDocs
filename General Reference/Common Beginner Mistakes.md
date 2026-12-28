@@ -1,13 +1,38 @@
+---
+tags:
+  - cpp/vulnerabilities
+---
+# 14. Common Beginner Mistakes
+**Previous:** [[File Input Output]]
+**Key Headers:** [[iostream]], [[vector]], [[fstream]], [[string]]
 
-| Gotcha                      | Buggy Code                                                        | Fix                                                   |
-| --------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------- |
-| Assignment vs equality      | `if (x = 5)`                                                      | `if (x == 5)`                                         |
-| Integer division            | `double avg = sum / count;`                                       | `double avg = static_cast<double>(sum) / count;`      |
-| Missing semicolon           | `int x = 5` or `class A {}`                                       | Add `;` after statements and class/struct definitions |
-| Missing header              | Using `std::string` / `std::vector` / `std::setw` without include | Add `<string>`, `<vector>`, `<iomanip>`, `<fstream>`  |
-| Out-of-bounds index         | `for (int i = 0; i <= v.size(); ++i)`                             | Use `<` instead of `<=`; prefer range-based `for`     |
-| Uninitialized variable      | `int sum; sum += x;`                                              | `int sum = 0; sum += x;`                              |
-| `cin >>` before `getline`   | `getline` reads an empty string                                   | Call `std::cin.ignore(...)` before `std::getline`     |
-| Missing `break` in `switch` | Next `case` runs unexpectedly                                     | End each `case` with `break;`                         |
-| Comparing floats with `==`  | `if (0.1 + 0.2 == 0.3)`                                           | `if (std::abs(a - b) < 1e-9)` (`#include <cmath>`)    |
-| Calling `delete` on `new[]` | `int* a = new int[5]; delete a;`                                  | Use `delete[] a;` (or prefer `std::vector`)           |
+## Core Idea
+Most introductory C++ bugs fall into **syntax errors** (caught by the compiler), **runtime errors** (crashes during execution), and **logic errors** (the program runs but produces wrong answers). Reviewing this checklist when debugging isolates the most frequent causes of all three.
+
+## Syntax & Example
+```cpp
+// 1. Integer division -> cast at least one operand
+double half = static_cast<double>(1) / 2;   // 0.5 (not 0)
+
+// 2. Comparing equality -> use == instead of =
+int x = 5;
+if (x == 5) { /* ... */ }
+
+// 3. Mixing >> and getline() -> clear leftover newline
+int id = 0;
+std::string name;
+std::cin >> id;
+std::cin.ignore();
+std::getline(std::cin, name);
+
+// 4. Bounds-checked vector access while debugging
+std::vector<int> nums = {10, 20, 30};
+int val = nums.at(2);                       // Safe; throws if out of range
+```
+
+## Quick Debugging Checklist
+* **[[Variables, Types, Constants & Casting]] & [[Operators]]:** Are all variables initialized before use? Did `int / int` silently truncate decimals?
+* **[[Conditionals]] & [[Loops]]:** Is there an accidental semicolon after `if (...)` or `for (...)`? Does every `switch` case end with `break;`?
+* **[[Functions]]:** Did you pass by reference (`&`) when the function needs to modify the caller's variable?
+* **[[Strings]] & [[File Input Output]]:** Did you check `if (!inFile)` after opening a file? Did you loop on `while (inFile >> x)` instead of `!inFile.eof()`?
+* **[[Arrays & Vectors]] & [[Pointers, References & Memory Basics]]:** Are all indices within `0` to `size - 1`? Is every `new` matched with `delete`?

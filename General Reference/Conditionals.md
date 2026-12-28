@@ -1,47 +1,50 @@
-### `if` / `else if` / `else`
+---
+tags:
+  - cpp/concept
+---
+# 6. Conditionals
+**Previous:** [[Operators]] | **Next:** [[Loops]]
+**Key Headers:** None (Built-in Control Structures)
 
-```
-int score = 84;
+## Core Idea
+Selection control structures alter the sequential flow of execution based on **Boolean expressions**. Use `if-else` statements for general logical conditions and ranges, and `switch` statements when branching on discrete integral or `char` values.
 
-if (score >= 90) {
-    grade = 'A';
-} else if (score >= 80) {
-    grade = 'B';
-} else if (score >= 70) {
-    grade = 'C';
-} else {
-    grade = 'F';
+## Syntax & Example
+```cpp
+#include <iostream>
+
+int main() {
+    int score = 84;
+
+    // Multi-way if-else-if branch
+    if (score >= 90) {
+        std::cout << "Grade: A\n";
+    } else if (score >= 80) {
+        std::cout << "Grade: B\n";
+    } else {
+        std::cout << "Grade: C or below\n";
+    }
+
+    // Switch statement on discrete char value
+    char choice = 'B';
+    switch (choice) {
+        case 'A':
+            std::cout << "Selected Add\n";
+            break; // Prevents fall-through
+        case 'B':
+            std::cout << "Selected Build\n";
+            break;
+        default:
+            std::cout << "Invalid option\n";
+    }
+    return 0;
 }
 ```
 
-### Ternary Operator
+## When to Use vs. Alternatives
+* **Use `if-else-if` when:** Testing ranges (`score >= 80`), floating-point comparisons, or compound conditions.
+* **Use `switch` instead when:** Matching a single `int`, `char`, or `enum` expression against several constant labels.
 
-```
-// condition ? valueIfTrue : valueIfFalse
-std::string status = (score >= 50) ? "Pass" : "Fail";
-```
-
-### `switch` Statement
-
-Works with integral types (`int`, `char`, `enum`), not `std::string` or `double`.
-
-```
-char choice = 'b';
-
-switch (choice) {
-    case 'a':
-    case 'A':
-        std::cout << "Add item\n";
-        break; // Prevents fall-through
-    case 'b':
-    case 'B':
-        std::cout << "Remove item\n";
-        break;
-    default:
-        std::cout << "Invalid choice\n";
-        break;
-}
-```
-[!warning] Missing `break` in `switch` Without `break;`, execution falls straight into the next `case` block until it hits a `break` or the closing brace.
-
-[[Loops]]
+## Common Mistakes
+> [!warning] Omitting `break` & Dangling `else`
+> Forgetting `break;` inside a `switch` causes execution to "fall through" into subsequent cases. In nested `if` statements, an `else` always pairs with the nearest unmatched `if` unless enclosed in braces `{ }`. (See also: [[Common Beginner Mistakes]])

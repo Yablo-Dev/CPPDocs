@@ -1,54 +1,51 @@
-### `for` Loop (known iteration count)
+---
+tags:
+  - cpp/concept
+---
+# 7. Loops
+**Previous:** [[Conditionals]] | **Next:** [[Functions]]
+**Key Headers:** None (Built-in Control Structures)
 
-```
-for (int i = 0; i < 5; ++i) {
-    std::cout << i << " "; // 0 1 2 3 4
-}
-```
-### `while` Loop (condition checked first)
+## Core Idea
+Repetition structures execute a block of statements repeatedly while a loop condition remains true. Dale, Weems, & Richards categorize loops into **count-controlled** (known number of iterations) and **event-controlled** (sentinel-controlled, end-of-file-controlled, or flag-controlled).
 
-```
-int n = 5;
-while (n > 0) {
-    std::cout << n << " "; // 5 4 3 2 1
-    --n;
-}
-```
+## Syntax & Example
+```cpp
+#include <iostream>
 
-### `do-while` Loop (runs at least once)
+int main() {
+    // 1. Count-controlled loop (for)
+    for (int i = 1; i <= 5; ++i) {
+        std::cout << i << " ";
+    }
+    std::cout << '\n';
 
-```
-int input = 0;
-do {
-    std::cout << "Enter positive number: ";
-    std::cin >> input;
-} while (input <= 0);
-```
+    // 2. Sentinel-controlled loop (while)
+    int value = 0;
+    int sum = 0;
+    std::cout << "Enter numbers (-1 to quit): ";
+    std::cin >> value; // Priming read
+    while (value != -1) {
+        sum += value;
+        std::cin >> value; // Update read
+    }
 
-### Range-Based `for` Loop (C++11+)
+    // 3. Post-test loop (do-while) — runs at least once
+    int menuChoice = 0;
+    do {
+        std::cout << "Enter 1 or 2: ";
+        std::cin >> menuChoice;
+    } while (menuChoice != 1 && menuChoice != 2);
 
-```
-std::vector<int> nums = {10, 20, 30};
-
-for (int x : nums) {         // Read-only copy (good for small types)
-    std::cout << x << " ";
-}
-for (const auto& s : words) { // Read-only reference (no copy; best for strings/objects)
-    std::cout << s << "\n";
-}
-for (int& x : nums) {         // Mutable reference (modifies elements in place)
-    x *= 2;
-}
-```
-
-### Loop Control
-
-```
-for (int i = 0; i < 10; ++i) {
-    if (i == 2) continue; // Skip rest of this iteration
-    if (i == 6) break;    // Exit the loop immediately
-    std::cout << i << " "; // 0 1 3 4 5
+    return 0;
 }
 ```
 
-[[Functions]]
+## When to Use vs. Alternatives
+* **Use `for` when:** The exact number of iterations is known in advance (e.g., iterating `0` to `n - 1`).
+* **Use `while` when:** The loop might execute zero times (such as reading until a sentinel value or end-of-file).
+* **Use `do-while` when:** The loop body must execute at least once (such as input validation prompts).
+
+## Common Mistakes
+> [!warning] Infinite Loops & Off-by-One Errors
+> Forgetting to update the loop control variable inside a `while` loop causes an infinite loop. Using `<=` instead of `<` when indexing `0`-based arrays causes off-by-one out-of-bounds bugs. (See also: [[Common Beginner Mistakes]])

@@ -1,42 +1,38 @@
+---
+tags:
+  - cpp/concept
+---
+# 3. Input & Output
+**Previous:** [[Compile and Run from Terminal]] | **Next:** [[Variables, Types, Constants & Casting]]
+**Key Headers:** [[iostream]], [[iomanip]]
 
-```
+## Core Idea
+C++ treats input and output as continuous **streams** of characters. The standard input stream (`std::cin`) uses the **extraction operator (`>>`)**—which skips leading whitespace—to store values into variables, while `std::cout` uses the **insertion operator (`<<`)** to display data.
+
+## Syntax & Example
+```cpp
 #include <iostream>
-#include <iomanip> // std::fixed, std::setprecision, std::setw
-#include <string>
-#include <limits>  // std::numeric_limits
+#include <iomanip>
 
-int age = 0;
-std::string fullName;
+int main() {
+    int age = 0;
+    double gpa = 0.0;
 
-std::cout << "Enter age: ";
-std::cin >> age; // Stops at whitespace; leaves '\n' in buffer
+    std::cout << "Enter age and GPA: ";
+    std::cin >> age >> gpa;
 
-// Clear leftover newline before calling std::getline
-std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    // Format floating-point output to 2 decimal places
+    std::cout << std::fixed << std::showpoint << std::setprecision(2);
+    std::cout << "Age: " << std::setw(4) << age << " | GPA: " << gpa << '\n';
 
-std::cout << "Enter full name: ";
-std::getline(std::cin, fullName); // Reads entire line including spaces
-
-std::cout << fullName << " is " << age << " years old.\n";
+    return 0;
+}
 ```
 
-### Formatting with `<iomanip>`
+## When to Use vs. Alternatives
+* **Use `std::cin >> var` when:** Reading single tokens (numbers, single words, or single non-whitespace characters).
+* **Use `std::getline(std::cin, str)` instead when:** Reading an entire line of text that contains spaces (see [[Strings]]).
 
-```
-double price = 12.5;
-std::cout << std::fixed << std::setprecision(2);
-std::cout << "$" << price << "\n";                 // $12.50
-
-// setw applies ONLY to the very next output item
-std::cout << std::left << std::setw(10) << "Item"
-          << std::right << std::setw(8) << "Price" << "\n";
-std::cout << std::left << std::setw(10) << "Coffee"
-          << std::right << std::setw(8) << 4.25 << "\n";
-```
-[!tip] `'\n'` vs `std::endl` Both start a new line, but `std::endl` also forces an output buffer flush. Use `'\n'` for normal printing; it is faster.
-
-[[Variables, Types, Constants & Casting]]
-
-Related Libraries:
-[[iostream]]
-[[iomanip]]
+## Common Mistakes
+> [!warning] Stream Fail State
+> Entering non-numeric text (like `"abc"`) when `std::cin` expects an `int` places the input stream into a **fail state**, causing all subsequent `std::cin` statements to be skipped until `std::cin.clear()` and `std::cin.ignore()` are called. (See also: [[Common Beginner Mistakes]])

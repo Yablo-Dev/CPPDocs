@@ -1,35 +1,46 @@
-```
+---
+tags:
+  - cpp/concept
+---
+# 9. Strings
+**Previous:** [[Functions]] | **Next:** [[Arrays & Vectors]]
+**Key Headers:** [[string]], [[cctype]]
+
+## Core Idea
+The `std::string` class represents a sequence of characters with dynamic length and built-in operations for concatenation (`+`), comparison (`==`, `<`), substring extraction, and searching—eliminating manual null-terminator (`'\0'`) management required by C-style strings.
+
+## Syntax & Example
+```cpp
+#include <iostream>
 #include <string>
+#include <cctype>
 
-std::string s = "Hello, C++";
+int main() {
+    std::string first = "Ada";
+    std::string last = "Lovelace";
+    std::string full = first + " " + last; // Concatenation
 
-// Size & emptiness
-s.length();           // 10 (same as s.size())
-s.empty();            // false
+    std::cout << "Length: " << full.length() << '\n';      // 12
+    std::cout << "First char: " << full << '\n';        // 'A'
+    std::cout << "Substr: " << full.substr(0, 3) << '\n';  // "Ada"
 
-// Concatenation
-std::string greeting = "Hi, " + std::string("Ada") + '!';
+    std::size_t pos = full.find("Love");
+    if (pos != std::string::npos) {
+        std::cout << "Found at index: " << pos << '\n';
+    }
 
-// Indexing
-char first = s[0];    // 'H' (no bounds check — faster, riskier)
-char safe  = s.at(1); // 'e' (throws std::out_of_range if invalid)
-
-// Substring: substr(startIndex, count)
-std::string sub = s.substr(7, 3); // "C++"
-
-// Searching
-std::size_t pos = s.find("C++");  // 7 (or std::string::npos if not found)
-if (pos != std::string::npos) {
-    std::cout << "Found at index " << pos << "\n";
+    // Character inspection via <cctype>
+    if (std::isupper(full)) {
+        full = static_cast<char>(std::tolower(full));
+    }
+    return 0;
 }
-
-// Modification
-s.push_back('!');     // "Hello, C++!"
-s.pop_back();         // "Hello, C++"
 ```
-[!tip] Check `find()` against `std::string::npos` Never assume `find()` returns `-1` as an `int`. Compare against `std::string::npos` using `std::size_t` (or `auto`).
 
-[[Arrays & Vectors]]
+## When to Use vs. Alternatives
+* **Use `std::string` when:** Storing or manipulating text in C++.
+* **Use `std::getline(std::cin, line)` instead of `std::cin >> line` when:** Input may contain spaces.
 
-Related Libraries:
-[[string]]
+## Common Mistakes
+> [!warning] Mixing `std::cin >>` and `std::getline()`
+> Using `std::cin >> num` leaves a trailing newline `'\n'` in the input buffer, causing an immediately following `std::getline()` to read an empty line. Call `std::cin.ignore()` in between. (See also: [[Common Beginner Mistakes]])
