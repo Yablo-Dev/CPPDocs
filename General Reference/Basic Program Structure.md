@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 1. Basic Program Structure
 **Next:** [[Compile and Run from Terminal]]
 **Key Headers:** [[iostream]]
 

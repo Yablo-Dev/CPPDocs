@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 8. Functions
 **Previous:** [[Loops]] | **Next:** [[Strings]]
 **Key Headers:** None (Built-in Language Feature)
 

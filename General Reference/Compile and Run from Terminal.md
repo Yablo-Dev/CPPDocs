@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 2. Compile and Run from Terminal
 **Previous:** [[Basic Program Structure]] | **Next:** [[Input & Output]]
 **Key Headers:** None (Compiler Toolchain)
 

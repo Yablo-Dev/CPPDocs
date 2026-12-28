@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 9. Strings
 **Previous:** [[Functions]] | **Next:** [[Arrays & Vectors]]
 **Key Headers:** [[string]], [[cctype]]
 

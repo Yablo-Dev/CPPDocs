@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 12. Pointers, References & Memory Basics
 **Previous:** [[Structs & Classes]] | **Next:** [[File Input Output]]
 **Key Headers:** [[memory]]
 

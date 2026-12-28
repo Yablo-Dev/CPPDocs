@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 6. Conditionals
 **Previous:** [[Operators]] | **Next:** [[Loops]]
 **Key Headers:** None (Built-in Control Structures)
 

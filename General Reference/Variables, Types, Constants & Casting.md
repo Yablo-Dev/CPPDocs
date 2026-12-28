@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 4. Variables, Types, Constants & Casting
 **Previous:** [[Input & Output]] | **Next:** [[Operators]]
 **Key Headers:** [[string]]
 

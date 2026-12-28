@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 11. Structs & Classes
 **Previous:** [[Arrays & Vectors]] | **Next:** [[Pointers, References & Memory Basics]]
 **Key Headers:** None (User-Defined Data Types)
 

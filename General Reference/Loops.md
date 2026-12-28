@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 7. Loops
 **Previous:** [[Conditionals]] | **Next:** [[Functions]]
 **Key Headers:** None (Built-in Control Structures)
 

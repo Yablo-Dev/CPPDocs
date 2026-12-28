@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 10. Arrays & Vectors
 **Previous:** [[Strings]] | **Next:** [[Structs & Classes]]
 **Key Headers:** [[vector]], [[array]], [[algorithm]]
 

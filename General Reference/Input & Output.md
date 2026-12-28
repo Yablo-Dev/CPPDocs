@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 3. Input & Output
 **Previous:** [[Compile and Run from Terminal]] | **Next:** [[Variables, Types, Constants & Casting]]
 **Key Headers:** [[iostream]], [[iomanip]]
 

@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-# 5. Operators
 **Previous:** [[Variables, Types, Constants & Casting]] | **Next:** [[Conditionals]]
 **Key Headers:** [[cmath]]
 

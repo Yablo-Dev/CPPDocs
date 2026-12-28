@@ -2,7 +2,6 @@
 tags:
   - cpp/vulnerabilities
 ---
-# 14. Common Beginner Mistakes
 **Previous:** [[File Input Output]]
 **Key Headers:** [[iostream]], [[vector]], [[fstream]], [[string]]
 
