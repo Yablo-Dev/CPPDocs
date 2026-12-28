@@ -43,3 +43,5 @@ Same function name, different parameter list (type or count). Return type alone 
 int maxOf(int a, int b)       { return (a > b) ? a : b; }
 double maxOf(double a, double b) { return (a > b) ? a : b; }
 ```
+
+[[Strings]]

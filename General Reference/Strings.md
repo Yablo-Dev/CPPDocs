@@ -28,3 +28,8 @@ s.push_back('!');     // "Hello, C++!"
 s.pop_back();         // "Hello, C++"
 ```
 [!tip] Check `find()` against `std::string::npos` Never assume `find()` returns `-1` as an `int`. Compare against `std::string::npos` using `std::size_t` (or `auto`).
+
+[[Arrays & Vectors]]
+
+Related Libraries:
+[[string]]

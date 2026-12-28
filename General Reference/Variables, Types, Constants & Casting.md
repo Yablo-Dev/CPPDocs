@@ -27,6 +27,8 @@ int n = 2;
 double wrong = total / n;                      // 3.0 (integer division happens first!)
 double right = static_cast<double>(total) / n; // 3.5 (safe, explicit C++ cast)
 
-int truncated = static_cast<int>(3.99);        // 3 (drops decimal, does NOT round)
+int truncated = static_cast<int>(3.99);        // 3 (drops decimal, does  NOT round)
 ```
 [!warning] Always initialize variables Writing `int x;` without a value leaves garbage memory in `x`. Reading it causes undefined behavior. Prefer `int x = 0;` or `int x{0};`.
+
+[[Operators]]

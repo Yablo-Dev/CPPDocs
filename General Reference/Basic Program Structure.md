@@ -7,3 +7,4 @@ int main() {
     return 0; // 0 = success
 }
 ```
+[[Compile and Run from Terminal]]

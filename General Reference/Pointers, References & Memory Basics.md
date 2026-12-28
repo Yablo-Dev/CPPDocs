@@ -31,3 +31,8 @@ delete[] arr;    // MUST use delete[] for new[]
 arr = nullptr;
 ```
 [!tip] Prefer `std::vector` over raw `new[]`/`delete[]` Manual `new`/`delete` is easy to leak or double-free. In real C++ code, use `std::vector` (or smart pointers like `std::unique_ptr` once covered) to manage memory automatically.
+
+[[File Input Ouput]]
+
+Related Libraries:
+[[memory]]

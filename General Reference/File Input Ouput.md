@@ -32,3 +32,8 @@ while (numFile >> num) {
 }
 ```
 [!warning] Never write `while (!file.eof())` `eof()` only turns `true` _after_ a failed read, which causes the last value to be processed twice. Use `while (std::getline(file, line))` or `while (file >> x)` instead.
+
+[[Common Beginner Mistakes]]
+
+Related libraries:
+[[fstream]]

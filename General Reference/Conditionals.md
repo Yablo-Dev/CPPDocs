@@ -44,3 +44,4 @@ switch (choice) {
 ```
 [!warning] Missing `break` in `switch` Without `break;`, execution falls straight into the next `case` block until it hits a `break` or the closing brace.
 
+[[Loops]]

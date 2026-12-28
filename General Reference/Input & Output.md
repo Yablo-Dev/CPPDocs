@@ -34,3 +34,9 @@ std::cout << std::left << std::setw(10) << "Coffee"
           << std::right << std::setw(8) << 4.25 << "\n";
 ```
 [!tip] `'\n'` vs `std::endl` Both start a new line, but `std::endl` also forces an output buffer flush. Use `'\n'` for normal printing; it is faster.
+
+[[Variables, Types, Constants & Casting]]
+
+Related Libraries:
+[[iostream]]
+[[iomanip]]

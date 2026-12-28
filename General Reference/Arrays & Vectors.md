@@ -47,3 +47,10 @@ for (std::size_t i = 0; i < v.size(); ++i) {
 }
 ```
 [!warning] Out-of-bounds access `arr[4]` on a 4-element array or `v[10]` on a 3-element vector is undefined behavior (crashes or corrupts memory). Use `.at(i)` on vectors while debugging to catch index mistakes immediately.
+
+[[Structs & Classes]]
+
+Related Libraries:
+[[vector]]
+[[array]]
+[[algorithm]]

@@ -50,3 +50,5 @@ for (int i = 0; i < 10; ++i) {
     std::cout << i << " "; // 0 1 3 4 5
 }
 ```
+
+[[Functions]]
