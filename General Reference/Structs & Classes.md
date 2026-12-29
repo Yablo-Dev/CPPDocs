@@ -52,6 +52,6 @@ int main() {
 * **Use `struct` when:** Grouping plain data fields together without invariants or private state.
 * **Use `class` when:** Enforcing validation rules on data via private fields, constructors, and public member functions.
 
-## Common Mistakes
-> [!warning] Missing Trailing Semicolon
+> [!warning] ## Common Mistakes
+> Missing Trailing Semicolon
 > Both `struct { ... };` and `class { ... };` definitions **must** end with a semicolon after the closing brace, or the compiler will produce confusing errors on the following lines. (See also: [[Common Beginner Mistakes]])

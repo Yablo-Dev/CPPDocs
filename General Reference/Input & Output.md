@@ -32,6 +32,6 @@ int main() {
 * **Use `std::cin >> var` when:** Reading single tokens (numbers, single words, or single non-whitespace characters).
 * **Use `std::getline(std::cin, str)` instead when:** Reading an entire line of text that contains spaces (see [[Strings]]).
 
-## Common Mistakes
-> [!warning] Stream Fail State
+> [!warning] ## Common Mistakes
+> Stream Fail State
 > Entering non-numeric text (like `"abc"`) when `std::cin` expects an `int` places the input stream into a **fail state**, causing all subsequent `std::cin` statements to be skipped until `std::cin.clear()` and `std::cin.ignore()` are called. (See also: [[Common Beginner Mistakes]])

@@ -33,6 +33,6 @@ int main() {
 * **Use `int` and `double` when:** Performing standard whole-number counting or floating-point arithmetic (`double` offers greater precision than `float`).
 * **Use `const` when:** Representing fixed values (conversion factors, array capacities) to avoid "magic numbers" in code.
 
-## Common Mistakes
-> [!warning] Uninitialized Variables
+> [!warning] ## Common Mistakes
+> Uninitialized Variables
 > Declaring a local variable without initializing it (e.g., `int count;`) leaves unpredictable garbage data in memory. Always initialize variables upon declaration. (See also: [[Common Beginner Mistakes]])

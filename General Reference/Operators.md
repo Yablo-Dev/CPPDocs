@@ -33,6 +33,7 @@ int main() {
 * **Use `%` (modulus) when:** Testing divisibility (`n % 2 == 0`), wrapping indices, or extracting digits.
 * **Use parentheses `( )` when:** Combining multiple logical or arithmetic operators so precedence is unmistakable.
 
-## Common Mistakes
-> [!warning] Assignment `=` vs. Equality `==`
+
+> [!warning] ## Common Mistakes
+>  Assignment `=` vs. Equality `==`
 > Writing `if (x = 5)` assigns `5` to `x` and evaluates as `true` instead of testing whether `x` equals `5`. Also avoid chaining inequalities like `1 < x < 10` (use `(1 < x) && (x < 10)`). (See also: [[Common Beginner Mistakes]])

@@ -39,6 +39,6 @@ int main() {
 * **Use references (`&`) when:** Passing parameters to functions or aliasing objects that always exist and cannot be null.
 * **Use smart pointers (`[[memory]]`) when:** Dynamic heap allocation is needed, preventing memory leaks automatically.
 
-## Common Mistakes
-> [!warning] Dangling Pointers, Null Dereferences & Memory Leaks
+> [!warning] ## Common Mistakes
+> Dangling Pointers, Null Dereferences & Memory Leaks
 > Dereferencing an uninitialized or `nullptr` pointer crashes the program. Every `new` must be paired with `delete` (and `new[]` with `delete[]`), or memory leaks occur. (See also: [[Common Beginner Mistakes]])

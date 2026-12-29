@@ -16,13 +16,13 @@ Provides parameterized stream manipulators to control decimal precision, field w
 
 ## Most Used Functions / Methods
 
-| Syntax | What it does |
-| :--- | :--- |
-| `std::fixed` | Forces floating-point numbers to print in fixed-point notation (not scientific) |
-| `std::setprecision(n)` | Sets total digits (or digits after decimal point when paired with `std::fixed`) |
-| `std::setw(n)` | Sets minimum character width for the **very next** output item only |
-| `std::left` / `std::right` | Aligns text left or right within a `std::setw(n)` column |
-| `std::setfill(ch)` | Sets the padding character used by `std::setw(n)` (default is `' '`) |
+| Syntax                     | What it does                                                                    |
+| :------------------------- | :------------------------------------------------------------------------------ |
+| `std::fixed`               | Forces floating-point numbers to print in fixed-point notation (not scientific) |
+| `std::setprecision(n)`     | Sets total digits (or digits after decimal point when paired with `std::fixed`) |
+| `std::setw(n)`             | Sets minimum character width for the **very next** output item only             |
+| `std::left` / `std::right` | Aligns text left or right within a `std::setw(n)` column                        |
+| `std::setfill(ch)`         | Sets the padding character used by `std::setw(n)` (default is `' '`)            |
 
 ## Quick Copy-Paste Example
 ```cpp

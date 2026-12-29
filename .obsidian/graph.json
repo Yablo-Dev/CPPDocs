@@ -34,6 +34,13 @@
         "a": 1,
         "rgb": 14701138
       }
+    },
+    {
+      "query": "tag:#roadmap  ",
+      "color": {
+        "a": 1,
+        "rgb": 65310
+      }
     }
   ],
   "collapse-display": false,
@@ -46,6 +53,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 0.9999999999999974,
+  "scale": 1.401982897776095,
   "close": true
 }

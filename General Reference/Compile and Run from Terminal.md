@@ -24,6 +24,6 @@ program.exe
 * **Use `-Wall -Wextra` when:** Compiling any assignment—these flags warn about uninitialized variables and signed/unsigned mismatches.
 * **Compile multiple `.cpp` files together when:** Separating class specifications and implementations (`g++ main.cpp MyClass.cpp -o program`).
 
-## Common Mistakes
-> [!warning] Running Old Executables
+> [!warning] ## Common Mistakes
+> Running Old Executables
 > If compilation fails with an error, no new executable is produced; running `./program` afterward executes your *previous* successful build rather than your updated code. (See also: [[Common Beginner Mistakes]])

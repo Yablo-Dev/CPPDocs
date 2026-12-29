@@ -2,5 +2,9 @@
   "showLineNumber": false,
   "spellcheck": true,
   "vimMode": false,
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "propertiesInDocument": "hidden",
+  "showIndentGuide": true,
+  "rightToLeft": false,
+  "tabSize": 4
 }

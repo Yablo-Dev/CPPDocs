@@ -44,6 +44,6 @@ int main() {
 * **Use `if-else-if` when:** Testing ranges (`score >= 80`), floating-point comparisons, or compound conditions.
 * **Use `switch` instead when:** Matching a single `int`, `char`, or `enum` expression against several constant labels.
 
-## Common Mistakes
-> [!warning] Omitting `break` & Dangling `else`
+> [!warning] ## Common Mistakes
+> Omitting `break` & Dangling `else`
 > Forgetting `break;` inside a `switch` causes execution to "fall through" into subsequent cases. In nested `if` statements, an `else` always pairs with the nearest unmatched `if` unless enclosed in braces `{ }`. (See also: [[Common Beginner Mistakes]])

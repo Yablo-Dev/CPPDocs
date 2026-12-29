@@ -25,6 +25,6 @@ int main() {
 * **Use `std::` prefix when:** Writing scalable or multi-file programs to avoid naming collisions.
 * **Use `using namespace std;` instead when:** Writing short single-file textbook exercises where brevity is prioritized over namespace isolation.
 
-## Common Mistakes
-> [!warning] Missing Semicolons & Braces
+> [!warning] ## Common Mistakes
+> Missing Semicolons & Braces
 > Every executable statement and declaration must end with a semicolon `;`, whereas preprocessor directives (`#include`) and function headings (`int main()`) never do. (See also: [[Common Beginner Mistakes]])

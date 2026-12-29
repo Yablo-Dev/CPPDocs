@@ -61,6 +61,6 @@ for (std::size_t i = 0; i < v.size(); ++i) {
 * **Use `std::vector` when:** You need a flexible list whose size can change, or for almost any general-purpose collection in modern C++.
 * **Use C-Style Arrays (or `[[array]]`) instead when:** The size is strictly fixed and known ahead of time, or when working with low-level/legacy C code.
 
-## Common Mistakes
-> [!warning] Out-of-Bounds Access
+> [!warning] ## Common Mistakes
+> Out-of-Bounds Access
 > Out-of-bounds access `arr[4]` on a 4-element array or `v[10]` on a 3-element vector is undefined behavior (crashes or corrupts memory). Use `.at(i)` on vectors while debugging to catch index mistakes immediately. (See also: [[Common Beginner Mistakes]])

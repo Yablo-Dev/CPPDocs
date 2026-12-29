@@ -42,6 +42,6 @@ void swapValues(int& a, int& b) {
 * **Use pass-by-value when:** Passing small primitive types (`int`, `double`, `char`) that the function should not modify.
 * **Use `const Type&` (const reference) when:** Passing large objects like `[[string]]` or `[[vector]]` to avoid expensive copies while preventing accidental modification.
 
-## Common Mistakes
-> [!warning] Missing Prototypes & Return Paths
+> [!warning] ## Common Mistakes 
+> Missing Prototypes & Return Paths
 > Every function must be declared (via a prototype above `main()`) before it is called. Every execution path in a value-returning function must hit a `return` statement. (See also: [[Common Beginner Mistakes]])

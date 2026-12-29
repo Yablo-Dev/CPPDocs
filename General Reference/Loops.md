@@ -45,6 +45,6 @@ int main() {
 * **Use `while` when:** The loop might execute zero times (such as reading until a sentinel value or end-of-file).
 * **Use `do-while` when:** The loop body must execute at least once (such as input validation prompts).
 
-## Common Mistakes
-> [!warning] Infinite Loops & Off-by-One Errors
+> [!warning] ## Common Mistakes
+> Infinite Loops & Off-by-One Errors
 > Forgetting to update the loop control variable inside a `while` loop causes an infinite loop. Using `<=` instead of `<` when indexing `0`-based arrays causes off-by-one out-of-bounds bugs. (See also: [[Common Beginner Mistakes]])

@@ -40,6 +40,6 @@ int main() {
 * **Use `std::string` when:** Storing or manipulating text in C++.
 * **Use `std::getline(std::cin, line)` instead of `std::cin >> line` when:** Input may contain spaces.
 
-## Common Mistakes
-> [!warning] Mixing `std::cin >>` and `std::getline()`
+> [!warning] ## Common Mistakes
+> Mixing `std::cin >>` and `std::getline()`
 > Using `std::cin >> num` leaves a trailing newline `'\n'` in the input buffer, causing an immediately following `std::getline()` to read an empty line. Call `std::cin.ignore()` in between. (See also: [[Common Beginner Mistakes]])
