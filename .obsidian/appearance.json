@@ -1,5 +1,7 @@
 {
-  "showRibbon": true,
+  "showRibbon": false,
   "accentColor": "#2c7dc9",
-  "cssTheme": "Minimal"
+  "cssTheme": "Minimal",
+  "nativeMenus": true,
+  "showViewHeader": true
 }
