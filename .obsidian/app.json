@@ -3,9 +3,11 @@
   "spellcheck": true,
   "vimMode": false,
   "alwaysUpdateLinks": true,
-  "propertiesInDocument": "hidden",
+  "propertiesInDocument": "visible",
   "showIndentGuide": true,
   "rightToLeft": false,
   "tabSize": 4,
-  "readableLineLength": false
+  "readableLineLength": false,
+  "showInlineTitle": true,
+  "strictLineBreaks": false
 }

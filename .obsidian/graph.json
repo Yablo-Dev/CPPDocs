@@ -11,48 +11,62 @@
       "query": "tag:#cpp/concept  ",
       "color": {
         "a": 1,
-        "rgb": 5588880
+        "rgb": 3718648
       }
     },
     {
       "query": "tag:#cpp/hub  ",
       "color": {
         "a": 1,
-        "rgb": 14725458
+        "rgb": 16096779
       }
     },
     {
       "query": "tag:#cpp/stdlib  ",
       "color": {
         "a": 1,
-        "rgb": 5431518
+        "rgb": 1096065
       }
     },
     {
       "query": "tag:#cpp/vulnerabilities  ",
       "color": {
         "a": 1,
-        "rgb": 14701138
+        "rgb": 15680580
       }
     },
     {
       "query": "tag:#roadmap  ",
       "color": {
         "a": 1,
-        "rgb": 65310
+        "rgb": 16486972
+      }
+    },
+    {
+      "query": "tag:#cpp/tooling  ",
+      "color": {
+        "a": 1,
+        "rgb": 11032055
+      }
+    },
+    {
+      "query": "tag:#cpp/reference ",
+      "color": {
+        "a": 1,
+        "rgb": 9741240
       }
     }
   ],
   "collapse-display": false,
-  "showArrow": false,
-  "textFadeMultiplier": 0,
-  "nodeSizeMultiplier": 1,
-  "lineSizeMultiplier": 1,
+  "showArrow": true,
+  "textFadeMultiplier": -2,
+  "nodeSizeMultiplier": 2.00433424130748,
+  "lineSizeMultiplier": 2.00433424130748,
   "collapse-forces": false,
-  "centerStrength": 0.518713248970312,
-  "repelStrength": 10,
-  "linkStrength": 1,
-  "linkDistance": 250,
-  "scale": 1.401982897776095,
-  "close": true
+  "centerStrength": 0.598862361800993,
+  "repelStrength": 12.0445411922304,
+  "linkStrength": 0,
+  "linkDistance": 154,
+  "scale": 0.6024013559601668,
+  "close": false
 }
