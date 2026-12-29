@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Variables, Types, Constants & Casting]] | [[Functions]] | [[Common Beginner Mistakes]]
 
 Key Headers: None

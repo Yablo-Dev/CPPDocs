@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Debugging]] | [[Functions]] | [[Git Basics]]
 
 Key Headers: `<cassert>`

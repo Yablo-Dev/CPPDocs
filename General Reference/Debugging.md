@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Compiler & Linker Errors]] | [[Testing]] | [[Undefined Behavior]]
 
 Key Headers: `<cassert>`, `<iostream>`

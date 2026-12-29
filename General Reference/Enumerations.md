@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Conditionals]] | [[Variables, Types, Constants & Casting]]
 
 Key Headers: None

@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Functions]] | [[Structs & Classes]] | [[Compiler & Linker Errors]]
 
 Key Headers: Your own `.h` files

@@ -5,7 +5,6 @@ tags:
 - cpp/reference
 
 ---
-
 Previous: Data Types | Next: Expressions
 
 Key Headers: `<iostream>`, `<cctype>`

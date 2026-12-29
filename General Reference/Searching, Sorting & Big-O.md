@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[algorithm]] | [[Arrays & Vectors]] | [[Loops]]
 
 Key Headers: `<algorithm>`, `<vector>`

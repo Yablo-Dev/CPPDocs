@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Functions]] | [[Loops]] | [[Searching, Sorting & Big-O]]
 
 Key Headers: None

@@ -2,7 +2,6 @@
 tags:
   - cpp/tooling
 ---
-
 Related: [[Compile and Run from Terminal]] | [[Header Files & Multi-File Programs]] | [[Debugging]]
 
 Key Headers: None

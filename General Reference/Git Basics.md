@@ -2,7 +2,6 @@
 tags:
   - cpp/tooling
 ---
-
 Related: [[Compile and Run from Terminal]] | [[Testing]]
 
 Key Headers: None

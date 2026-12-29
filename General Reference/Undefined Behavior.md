@@ -2,7 +2,6 @@
 tags:
   - cpp/concept
 ---
-
 Related: [[Arrays & Vectors]] | [[Pointers, References & Memory Basics]] | [[Debugging]]
 
 Key Headers: `<vector>`
